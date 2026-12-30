@@ -35,7 +35,7 @@ setup(
     ],
 
     extras_require={
-        "test": ["nose", "coverage", "mock"]
+        "test": ["pytest"]
     },
 
     classifiers=[
