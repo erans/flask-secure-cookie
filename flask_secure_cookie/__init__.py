@@ -238,7 +238,7 @@ class SecureCookie(object):
         timestamp = utf8(str(int(clock())))
         value = base64.b64encode(utf8(value))
         if version == 1:
-            signature = self._create_signature_v1(secret, name, value, timestamp)
+            signature = self._create_signature_v1(self.cookie_secret, name, value, timestamp)
             value = b"|".join([value, timestamp, signature])
             return value
         elif version == 2:
@@ -300,6 +300,8 @@ class SecureCookie(object):
         if expires_days and expires is None:
             max_age = expires_days * 86400
 
-        response.set_cookie(name, cookie_value, max_age=max_age, expires=expires)
+        # Werkzeug >= 2.3 rejects bytes cookie values.
+        response.set_cookie(name, cookie_value.decode("utf-8"),
+                            max_age=max_age, expires=expires)
 
 __all__ = ["SecureCookie"]

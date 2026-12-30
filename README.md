@@ -9,6 +9,8 @@ Default cookie encoding uses v2 while decoding uses v1 as a minimum.
 ## Installation
 * `pip install flask-secure-cookie`
 
+Works with Flask 3.x (Werkzeug 2.3 and newer), as well as older Flask releases.
+
 ## Usage
 
 ```python
@@ -28,6 +30,13 @@ response = app.make_response(redirect_to_protected)
 
 secure_cookie.set("mycookie", "Hello World", response)
 cookie_value = secure_cookie.get("mycookie")
+```
+
+## Running the tests
+
+```
+pip install -e ".[test]"
+pytest
 ```
 
 For furhter comments, thoughts, ideas, etc feel free to send pull requests or contact me at:
